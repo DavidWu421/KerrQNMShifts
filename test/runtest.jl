@@ -54,14 +54,14 @@ println("Made operator shifts")
 
 freqpertsmatrix =DataFrame(l = Int[], m = Int[], n = Int[], a = Float64[] , δωE = ComplexF64[], γE = ComplexF64[], δωO = ComplexF64[], γO = ComplexF64[])
 
-l=9
-m=9
+l=10
+m=10
 n=0
 
 reltol=1e-4
 abstol=1e-8
 
-filename = "/home/dgw763/Documents/bGRQNMs/JPPertToKerr/QNMShifts/AdaptiveRefinement/JPShifts" * string(l, m, n) * "Test.csv"
+filename = "/home/dgw763/Documents/bGRQNMs/JPPertToKerr/QNMShifts/AdaptiveRefinement/AdaptiveRefinement2/JPShifts" * string(l, m, n) * ".csv"
     
 for a in collect(0.0+1e-8:0.01:1.0)
 
@@ -185,7 +185,7 @@ for a in collect(0.0+1e-8:0.01:1.0)
 
     # Upwards-facing contours
 
-    function computeℋplus(reltol, abstol; depth=0, max_depth=5)
+    function computeℋplus(reltol, abstol; depth=0, max_depth=6)
         ℋ1Aplus = Integrate(H1Aplus, TheContourup,reltol=reltol,abstol=abstol)[1]
         ℋ1Bplus = Integrate(H1Bplus, TheContourup,reltol=reltol,abstol=abstol)[1]
         ℋ2Aplus = Integrate(H2Aplus, TheContourup,reltol=reltol,abstol=abstol)[1]
@@ -207,7 +207,7 @@ for a in collect(0.0+1e-8:0.01:1.0)
         return ℋplus
     end
 
-    function computeℐplus(reltol, abstol; depth=0, max_depth=5)
+    function computeℐplus(reltol, abstol; depth=0, max_depth=6)
         ℐ1Aplus = Integrate(I1Aplus, TheContourup,reltol=reltol,abstol=abstol)[1]
         ℐ1Bplus = Integrate(I1Bplus, TheContourup,reltol=reltol,abstol=abstol)[1]
         ℐ2Aplus = Integrate(I2Aplus, TheContourup,reltol=reltol,abstol=abstol)[1]
@@ -229,7 +229,7 @@ for a in collect(0.0+1e-8:0.01:1.0)
         return ℐplus
     end
 
-    function compute∂ω𝒪plus(reltol, abstol; depth=0, max_depth=5)
+    function compute∂ω𝒪plus(reltol, abstol; depth=0, max_depth=6)
         ∂ω𝒪plus = Integrate(dwOplus, TheContourup,reltol=reltol, abstol=abstol)[1]
         if abs(real(∂ω𝒪plus))/abstol < 1/reltol || abs(imag(∂ω𝒪plus))/abstol < 1/reltol
             if depth >= max_depth
@@ -243,7 +243,7 @@ for a in collect(0.0+1e-8:0.01:1.0)
 
     # Downwards-facing contours
 
-    function computeℋminus(reltol, abstol; depth=0, max_depth=5)
+    function computeℋminus(reltol, abstol; depth=0, max_depth=6)
         ℋ1Aminus = conj(Integrate(H1Aminus, TheContourdown,reltol=reltol,abstol=abstol)[1])
         ℋ1Bminus = conj(Integrate(H1Bminus, TheContourdown,reltol=reltol,abstol=abstol)[1])
         ℋ2Aminus = conj(Integrate(H2Aminus, TheContourdown,reltol=reltol,abstol=abstol)[1])
@@ -265,7 +265,7 @@ for a in collect(0.0+1e-8:0.01:1.0)
         return ℋminus
     end
 
-    function computeℐminus(reltol, abstol; depth=0, max_depth=5)
+    function computeℐminus(reltol, abstol; depth=0, max_depth=6)
         ℐ1Aminus = conj(Integrate(I1Aminus, TheContourdown,reltol=reltol,abstol=abstol)[1])
         ℐ1Bminus = conj(Integrate(I1Bminus, TheContourdown,reltol=reltol,abstol=abstol)[1])
         ℐ2Aminus = conj(Integrate(I2Aminus, TheContourdown,reltol=reltol,abstol=abstol)[1])
@@ -287,7 +287,7 @@ for a in collect(0.0+1e-8:0.01:1.0)
         return ℐminus
     end
 
-    function compute∂ω𝒪minus(reltol, abstol; depth=0, max_depth=5)
+    function compute∂ω𝒪minus(reltol, abstol; depth=0, max_depth=6)
         ∂ω𝒪minus = conj(Integrate(dwOminus, TheContourdown,reltol=reltol, abstol=abstol)[1])
         if abs(real(∂ω𝒪minus))/abstol < 1/reltol || abs(imag(∂ω𝒪minus))/abstol < 1/reltol
             if depth >= max_depth
@@ -319,7 +319,7 @@ for a in collect(0.0+1e-8:0.01:1.0)
         println("Done  ∂ω𝒪minus")
         flush(stdout)
 
-        if CheckComputeω2Error(∂ωOplusInt,∂ωOminusInt,HplusInt,HminusInt,IplusInt,IminusInt,ψ, depth)
+        if CheckComputeω2Error(∂ω𝒪plus,∂ω𝒪minus,ℋplus,ℋminus,ℐplus,ℐminus,ψ, depth)
             return Computeω2(∂ω𝒪plus,∂ω𝒪minus,ℋplus,ℋminus,ℐplus,ℐminus,ψ)
         else
             if depth >= max_depth
